@@ -1,0 +1,110 @@
+{
+  "name": "dsh-quality-loop",
+  "version": "0.14.0",
+  "description": "Adaptive execution, evidence checks and scoped repairs for knowledge work, code and analysis.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./engine.js": "./engine.js",
+    "./verify.js": "./verify.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.png",
+    "./review.js": "./review.js",
+    "./learning.js": "./learning.js",
+    "./evidence.js": "./evidence.js",
+    "./runtime.mjs": "./runtime.mjs"
+  },
+  "files": [
+    "acceptance.js",
+    "adaptive.js",
+    "bridge.mjs",
+    "business.js",
+    "certify.js",
+    "coach.js",
+    "curator.js",
+    "decision.js",
+    "edits.js",
+    "engine.js",
+    "evidence.js",
+    "index.js",
+    "learning.js",
+    "loop.js",
+    "retention.js",
+    "review.js",
+    "skill-lab.js",
+    "stress.js",
+    "telemetry.js",
+    "verify.js",
+    "workbook.js",
+    "xml-reader.js",
+    "locale/*.json",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "NOTICES.txt",
+    "V6.md",
+    "V7.md",
+    "focus.js",
+    "basis.js",
+    "runtime.mjs",
+    "reference.mjs",
+    "proof.mjs",
+    "quick.cjs",
+    "emscripten-module.wasm",
+    "proof.md",
+    "verify10.mjs",
+    "contracts.mjs",
+    "tactics.mjs",
+    "db.py",
+    "v10.md",
+    "router.mjs",
+    "compiler.mjs",
+    "infer.mjs",
+    "v11.md",
+    "policy.mjs",
+    "strategy.mjs",
+    "v12.md",
+    "guard.mjs",
+    "v13.md",
+    "dispatch.mjs",
+    "bounded.mjs",
+    "v14.md",
+    "LICENSE",
+    "icon.png",
+    "README.en.md",
+    "examples/*.mjs",
+    "docs/*",
+    "CONTRIBUTING.md",
+    "test/*.mjs",
+    "examples/*.py"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "author": "硅基工作助手",
+  "keywords": [
+    "dsh-plugin",
+    "excel",
+    "quality-review",
+    "skill-testing",
+    "csv"
+  ],
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/Monet-87/dsh-quality-loop",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Monet-87/dsh-quality-loop.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Monet-87/dsh-quality-loop/issues"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node examples/choose.mjs"
+  }
+}

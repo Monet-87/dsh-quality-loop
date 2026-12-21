@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Silbao AI Quality Assistant",
+    "description": "Recompute metrics, check SQL and test code interfaces. Use local computation and scoped repairs to reduce rework and token use."
+  }
+}

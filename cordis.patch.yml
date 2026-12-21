@@ -1,0 +1,8 @@
+# Task Quality Loop bundle layer: insert only this bundle's own Host row.
+# It does not override any existing row or agent preset. The plugin's
+# defaults apply to `config: {}`; `mode`, `lessons`, `providers`, `models`, `revision` and `learning`
+# are optional config fields (see README) for changing the default behavior.
+- insert:
+    - id: dsh-quality-loop
+      name: dsh-quality-loop
+      config: {}
