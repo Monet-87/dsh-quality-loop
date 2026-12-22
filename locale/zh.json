@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "硅宝ai提效助手",
+    "title": "Silbao AI Quality Assistant",
     "description": "复算指标、验证 SQL 与代码接口，定位错误后局部修订。按任务选择本地计算或模型推理，减少重复生成和 Token 消耗。"
   }
 }

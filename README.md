@@ -1,22 +1,33 @@
-<img src="icon.png" alt="硅宝" width="88" height="88" align="right">
+<img src="icon.png" alt="Silbao" width="88" height="88" align="right">
 
-# 硅宝ai提效助手
+# Silbao AI Quality Assistant
 
-**Quality Loop · DeepSeek Harness 完整版**　v0.14.0　·　[Apache-2.0](LICENSE)　·　[English](README.en.md)
+**Quality Loop · DeepSeek Harness 完整版**　v0.14.1　·　[Apache-2.0](LICENSE)　·　[English](README.en.md)
 
 复算数据，运行样例，定位模型交付物中最先出错的一步。只在有依据时修订，减少无效推理和重复生成。
 
-[安装插件](#安装插件)　·　[离线运行](#离线运行)　·　[技术架构](docs/architecture.md)　·　[评测报告](docs/benchmarks.md)　·　[发布包](https://github.com/Monet-87/dsh-quality-loop/releases/tag/v0.14.0)
+[安装插件](#安装插件)　·　[离线运行](#离线运行)　·　[技术架构](docs/architecture.md)　·　[评测报告](docs/benchmarks.md)　·　[发布包](https://github.com/Monet-87/dsh-quality-loop/releases/tag/v0.14.1)
 
 一笔 100 元的订单，分两次退掉 30 元。模型写的 SQL 把销售额加了两次，得出 170 元净收入。如果测试数据里每笔订单只有一条退款记录，错误会一直藏在报表里。[用一个内存数据库复现这个问题 →](docs/walkthrough.md)
 
 ## 安装插件
 
-在 DeepSeek Harness 的插件页开启「自定义插件索引」，在「发现」中添加下列地址，选择 **硅宝ai提效助手**，核对包名 `dsh-quality-loop`。已订阅[原索引](https://github.com/Monet-87/dsh-quality-loop-lite/blob/main/index.json)的用户刷新后即可选择完整版。建议先停用 Lite，避免同时触发两套检查。
+在 DeepSeek Harness 的 **插件 → 添加插件** 中粘贴下面的 Git 地址，核对来源后确认安装。无需添加自定义索引。已安装 Lite 的用户请先停用 Lite。
+
+```text
+https://github.com/Monet-87/dsh-quality-loop.git#v0.14.1
+```
+
+安装后显示 **Silbao AI Quality Assistant**，包名仍为 `dsh-quality-loop`。这是独立维护的社区插件。
+
+<details>
+<summary>可选方式 · 通过自定义索引浏览版本</summary>
 
 ```text
 https://raw.githubusercontent.com/Monet-87/dsh-quality-loop/main/index.json
 ```
+
+</details>
 
 适配 DSH `^0.3.0-rc.4`。本地执行使用 Node.js 22 和 WebAssembly，SQL 另需 Python 3.11 及 SQLite。DSH 版免费开源，模型调用按你的服务商配置计费。WorkBuddy 的独立技能包在技能市场按 **10 元/月** 分发。
 
@@ -42,6 +53,12 @@ npm test
 ```
 
 [查看示例源码](examples/choose.mjs) · [参数与预算](docs/integration.md) · [运行 SQL 反例](examples/refunds.py)
+
+## 用两条 SQL 检验退款汇总
+
+在仓库根目录运行 `node examples/refund-check.mjs --html`，打开生成的 `refund-check.html`。[示例](examples/refund-check.mjs) 将两条预先写好的 SQL 交给插件的 `quality_execute` 工具，在内存 SQLite 中复核。第一条重复计算销售额，第二条在原始和逆序输入下均通过。脚本不调用模型。如 `python` 命令不可用，请把 `QUALITY_PYTHON` 指向 Python 3.11 的解释器路径。
+
+![实际离线报告，首条 SQL 多算 100 美元，第二条通过复验](docs/refund-check.png)
 
 ## 一次任务如何执行
 

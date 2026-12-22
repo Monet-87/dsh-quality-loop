@@ -1,6 +1,6 @@
 {
   "name": "dsh-quality-loop",
-  "version": "0.14.0",
+  "version": "0.14.1",
   "description": "Adaptive execution, evidence checks and scoped repairs for knowledge work, code and analysis.",
   "type": "module",
   "exports": {
@@ -92,7 +92,12 @@
     "excel",
     "quality-review",
     "skill-testing",
-    "csv"
+    "csv",
+    "silbao",
+    "deepseek-harness",
+    "sql",
+    "data-validation",
+    "code-review"
   ],
   "license": "Apache-2.0",
   "homepage": "https://github.com/Monet-87/dsh-quality-loop",

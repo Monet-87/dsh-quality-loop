@@ -2,17 +2,28 @@
 
 # Silbao AI Quality Assistant
 
-**Quality Loop · Full DSH plugin v0.14.0** · [中文](README.md) · [Apache-2.0](LICENSE) · [Third-party notices](NOTICES.txt)
+**Quality Loop · Full DSH plugin v0.14.1** · [中文](README.md) · [Apache-2.0](LICENSE) · [Third-party notices](NOTICES.txt)
 
 Check model outputs with executable examples, local recomputation and one targeted repair. Keep passing work intact and avoid regenerating an entire deliverable.
 
 ## Install
 
-Add this custom index to DeepSeek Harness and choose `dsh-quality-loop`. Disable Lite first.
+Open **Plugins → Add plugin** in DeepSeek Harness, paste this Git URL, review the source and confirm. Disable Lite first if installed. No custom index is needed.
+
+```text
+https://github.com/Monet-87/dsh-quality-loop.git#v0.14.1
+```
+
+The plugin appears as **Silbao AI Quality Assistant**. Its package name remains `dsh-quality-loop`. This is an independently maintained community plugin.
+
+<details>
+<summary>Optional: browse versions with a custom index</summary>
 
 ```text
 https://raw.githubusercontent.com/Monet-87/dsh-quality-loop/main/index.json
 ```
+
+</details>
 
 The full DSH plugin is free and open source. Model usage may incur provider charges. The separately packaged WorkBuddy skill is a paid distribution at CNY 10/month.
 
@@ -28,6 +39,12 @@ python examples/check.py
 ```
 
 Use Node.js 22 with WebAssembly and Python 3.11 with SQLite for the Python examples. No API key is required. [Source map](docs/architecture.md) · [Integration](docs/integration.md) · [SQL example](docs/walkthrough.md)
+
+## Try a SQL counterexample
+
+Run `node examples/refund-check.mjs --html` from the repository root. Open `refund-check.html`. The [example](examples/refund-check.mjs) calls `quality_execute` with two fixed queries against an in-memory SQLite database. The first query counts one sale twice. The corrected query passes both the original and reversed row order. This offline check uses Python 3.11 with SQLite. Set `QUALITY_PYTHON` to the interpreter path if `python` is unavailable.
+
+![Offline report showing the duplicate charge and passing correction](docs/refund-check.png)
 
 ## Execution model
 
